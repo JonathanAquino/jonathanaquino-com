@@ -1,51 +1,8 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flourish, an iPhone keyboard by Jonathan Aquino</title>
-<meta name="description" content="Flourish is an open-source swipe keyboard for iPhone. Hold your finger down to choose a word without tapping the suggestion bar.">
-<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css?v=2">
-<main>
-<h1><img src="icon.png" alt="" width="40" height="40"> Flourish</h1>
-<p>I made Flourish, a swipe keyboard for iPhone.</p>
-<p>I like swipe typing, but I wanted more than the usual three suggestions. I also wanted to swipe left on the backspace key to delete a whole word. I ended up adding a bunch of other goodies along the way.</p>
-<figure>
-<video controls muted playsinline preload="metadata" poster="still.jpg" width="804" height="976" aria-label="Flourish on iPhone. Swipe coffee, pause for suggestions, slide to choose, swipe left on backspace and adjust the keyboard settings." src="flourish.mp4"></video>
-<div id="controls" hidden><button id="play" type="button">Play</button><input aria-label="Video position" type="range" min="0" max="20" step="0.1" value="0"><output>0:00 / 0:20</output></div>
-</figure>
-<h2>In the video</h2>
-<ul>
-<li><a href="flourish.mp4#t=2" data-time="2">0:02</a> Hold to cycle through the suggestions. Lift on the × to cancel.</li>
-<li><a href="flourish.mp4#t=5" data-time="5">0:05</a> The top row shows Flourish’s guesses. The second row shows what Apple’s on-device AI came up with.</li>
-<li><a href="flourish.mp4#t=7" data-time="7">0:07</a> You can also slide your finger up to the word you want.</li>
-<li><a href="flourish.mp4#t=10" data-time="10">0:10</a> Swipe left on backspace to delete a whole word.</li>
-<li><a href="flourish.mp4#t=13.6" data-time="13.6">0:14</a> You can change the punctuation keys, how long to pause and how much time you get to pick each word.</li>
-</ul>
-<p>You can leave Full Access off.</p>
-<p>Found a bug or have an idea? Tap <strong>Email support</strong> in Flourish.</p>
-<p>The <a href="https://github.com/JonathanAquino/flourish">code is on GitHub</a>. I welcome <a href="https://github.com/JonathanAquino/flourish/pulls">pull requests</a>, even for tiny fixes.</p>
-<p class="signature"><img src="jonathan.jpg" width="44" height="44" alt=""> Jonathan Aquino · <a href="https://jona.ca/">My blog</a> · <a href="privacy/">Privacy</a></p>
-</main>
-<script>
-const v=document.querySelector('video'), play=document.querySelector('#play'), slider=document.querySelector('input')
-function update(){
- play.textContent=v.ended?'Replay':v.paused?'Play':'Pause'
- slider.value=v.currentTime
- document.querySelector('output').textContent='0:'+String(Math.floor(v.currentTime)).padStart(2,'0')+' / 0:20'
-}
-function toggle(){if(v.paused)v.play().catch(update);else v.pause()}
-for(const event of ['timeupdate','pause','play','ended'])v.addEventListener(event,update)
-slider.oninput=()=>{v.currentTime=Number(slider.value)}
-play.onclick=toggle
-v.onclick=toggle
-for(const a of document.querySelectorAll('[data-time]'))a.onclick=e=>{
- e.preventDefault()
- v.currentTime=Number(a.dataset.time)
- v.scrollIntoView({block:'center'})
- v.play().catch(update)
-}
-v.controls=false
-document.querySelector('#controls').hidden=false
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(update)
-</script>
+<title>Topbox Keyboard</title>
+<link rel="canonical" href="https://jonathanaquino.com/topbox/">
+<meta http-equiv="refresh" content="0; url=/topbox/">
+<a href="/topbox/">Continue to Topbox</a>
 </html>
